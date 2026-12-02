@@ -96,7 +96,7 @@ defmodule AoC.Year2020.Day17 do
           map
           |> Enum.map(&elem(elem(&1, 0), 3))
           |> Enum.min_max()
-          |> Tuple.append(true)
+          |> Tuple.insert_at(2, true)
 
         _ ->
           {0, 0, false}

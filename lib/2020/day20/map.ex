@@ -79,7 +79,7 @@ defmodule AoC.Year2020.Day20.Tile.Map do
 
         [printed | acc]
       end)
-      |> List.zip()
+      |> Enum.zip()
       |> Enum.map(fn val ->
         Tuple.to_list(val)
         |> Enum.join()

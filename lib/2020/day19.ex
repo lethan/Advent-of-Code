@@ -14,7 +14,7 @@ defmodule AoC.Year2020.Day19 do
       String.split(str, " ")
       |> Enum.map(fn x ->
         if String.match?(x, ~r/"([a-z]+)"/) do
-          String.slice(x, 1..-2)
+          String.slice(x, 1..-2//-1)
         else
           String.to_integer(x)
         end
@@ -53,7 +53,7 @@ defmodule AoC.Year2020.Day19 do
 
   defp match(string, [first | rest]) when is_bitstring(first) do
     if String.first(string) == first do
-      match(String.slice(string, 1..-1), rest)
+      match(String.slice(string, 1..-1//-1), rest)
     else
       false
     end

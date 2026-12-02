@@ -90,7 +90,7 @@ defmodule AoC.Year2015.Day7 do
       gates_file = Path.join([__DIR__, "../../", file]) |> Path.expand()
 
       ast =
-        for line <- File.stream!(gates_file, [], :line) do
+        for line <- File.stream!(gates_file, :line, []) do
           [input, gate] = line |> String.split(" -> ") |> Enum.map(&String.trim/1)
           gate = String.to_atom(gate)
 

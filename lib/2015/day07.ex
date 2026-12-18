@@ -140,10 +140,20 @@ defmodule AoC.Year2015.Day7 do
 
     @gate {:b, {:value, Task1.gate_value(:a)}}
   end
+
+  def import(_), do: nil
+
+  def task1(_) do
+    Task1.gate_value(:a)
+  end
+
+  def task2(_) do
+    Task2.gate_value(:a)
+  end
 end
 
-# AoC.Year2015.Day7.Task1.gate_value(:a)
+# AoC.Year2015.Day7.task1(nil)
 # |> IO.puts()
 
-# AoC.Year2015.Day7.Task2.gate_value(:a)
+# AoC.Year2015.Day7.task2(nil)
 # |> IO.puts()

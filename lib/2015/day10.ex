@@ -65,7 +65,7 @@ defmodule AoC.Year2015.Day10 do
     IO.puts("")
   end
 
-  def part1(input) do
+  def task1(input) do
     1..40
     |> Enum.reduce(input, fn _, acc ->
       apply_step(acc)
@@ -73,7 +73,7 @@ defmodule AoC.Year2015.Day10 do
     |> size()
   end
 
-  def part2(input) do
+  def task2(input) do
     1..50
     |> Enum.reduce(input, fn _, acc ->
       apply_step(acc)
@@ -85,9 +85,9 @@ end
 # input = AoC.Year2015.Day10.import("input/2015/input_day10.txt")
 
 # input
-# |> AoC.Year2015.Day10.part1()
+# |> AoC.Year2015.Day10.task1()
 # |> IO.puts()
 
 # input
-# |> AoC.Year2015.Day10.part2()
+# |> AoC.Year2015.Day10.task2()
 # |> IO.puts()

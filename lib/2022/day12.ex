@@ -1,6 +1,6 @@
-Code.require_file("priority_queue.ex", "../lib")
+defmodule AoC.Year2022.Day12 do
+  alias AoC.PriorityQueue
 
-defmodule AOC2022.Day12 do
   def import(file) do
     {:ok, content} = File.read(file)
 
@@ -14,8 +14,7 @@ defmodule AOC2022.Day12 do
       |> Enum.reduce({%{}, 0, nil, nil}, fn row, {acc, y, start, destination} ->
         {acc, _, start, destination} =
           row
-          |> Enum.reduce({acc, 0, start, destination}, fn elevation,
-                                                          {acc2, x, start, destination} ->
+          |> Enum.reduce({acc, 0, start, destination}, fn elevation, {acc2, x, start, destination} ->
             case elevation do
               "S" ->
                 height = 0
@@ -40,18 +39,18 @@ defmodule AOC2022.Day12 do
     {map, start, destination}
   end
 
-  def shortest_path(
-        map,
-        start,
-        destination,
-        allow_visit \\ fn current_height, next_height -> next_height <= current_height + 1 end
-      )
+  defp shortest_path(
+         map,
+         start,
+         destination,
+         allow_visit \\ fn current_height, next_height -> next_height <= current_height + 1 end
+       )
 
-  def shortest_path(map, start, destination, allow_visit) when is_tuple(destination) do
+  defp shortest_path(map, start, destination, allow_visit) when is_tuple(destination) do
     shortest_path(map, start, fn coord, _map -> coord == destination end, allow_visit)
   end
 
-  def shortest_path(map, start, destination, allow_visit) do
+  defp shortest_path(map, start, destination, allow_visit) do
     shortest_path(
       PriorityQueue.new() |> PriorityQueue.insert(0, start),
       MapSet.new([start]),
@@ -61,7 +60,7 @@ defmodule AOC2022.Day12 do
     )
   end
 
-  def shortest_path(queue = %PriorityQueue{}, visited, map, destination, allow_visit) do
+  defp shortest_path(queue = %PriorityQueue{}, visited, map, destination, allow_visit) do
     {steps, coord = {x, y}, new_queue} = PriorityQueue.get(queue)
     current_height = Map.get(map, coord)
 
@@ -77,8 +76,7 @@ defmodule AOC2022.Day12 do
             abs(diff_x) != abs(diff_y),
             do: {x + diff_x, y + diff_y}
           )
-          |> Enum.reduce({new_queue, visited}, fn visit_coord,
-                                                  acc = {current_queue, current_visisted} ->
+          |> Enum.reduce({new_queue, visited}, fn visit_coord, acc = {current_queue, current_visisted} ->
             case MapSet.member?(visited, visit_coord) do
               false ->
                 case Map.get(map, visit_coord) do
@@ -87,8 +85,7 @@ defmodule AOC2022.Day12 do
 
                   height ->
                     if allow_visit.(current_height, height) do
-                      {PriorityQueue.insert(current_queue, steps + 1, visit_coord),
-                       MapSet.put(current_visisted, visit_coord)}
+                      {PriorityQueue.insert(current_queue, steps + 1, visit_coord), MapSet.put(current_visisted, visit_coord)}
                     else
                       acc
                     end
@@ -115,12 +112,12 @@ defmodule AOC2022.Day12 do
   end
 end
 
-input = AOC2022.Day12.import("input_day12.txt")
+input = AoC.Year2022.Day12.import("input/2022/input_day12.txt")
 
 input
-|> AOC2022.Day12.task1()
+|> AoC.Year2022.Day12.task1()
 |> IO.puts()
 
 input
-|> AOC2022.Day12.task2()
+|> AoC.Year2022.Day12.task2()
 |> IO.puts()

@@ -112,12 +112,12 @@ defmodule AoC.Year2022.Day12 do
   end
 end
 
-input = AoC.Year2022.Day12.import("input/2022/input_day12.txt")
+# input = AoC.Year2022.Day12.import("input/2022/input_day12.txt")
 
-input
-|> AoC.Year2022.Day12.task1()
-|> IO.puts()
+# input
+# |> AoC.Year2022.Day12.task1()
+# |> IO.puts()
 
-input
-|> AoC.Year2022.Day12.task2()
-|> IO.puts()
+# input
+# |> AoC.Year2022.Day12.task2()
+# |> IO.puts()
